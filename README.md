@@ -83,3 +83,9 @@ The website describes remote access to a computer hosted in the UK. It does not 
 - Migration: `db/schema.sql`, run by `scripts/migrate.mjs` during Render pre-deploy
 - Health check: `/api/health` verifies both `contact_leads` and `waitlist_signups` tables
 - Existing `contact_leads` data is not deleted or overwritten.
+
+## Waitlist counter
+
+The public waitlist endpoint (`GET /api/waitlist`) returns aggregate counts only; it never exposes registrant details. The form refreshes this count on page load and updates it immediately after a successful registration. Duplicate email submissions do not increase the count.
+
+By default, the site shows how many people have joined. To show a genuine remaining-spots countdown, set `WAITLIST_CAPACITY` on the Render web service to the confirmed positive whole-number capacity for the initial early-access allocation. The displayed number is calculated from the database as `max(0, capacity - active signups)` and cannot become negative. When the initial allocation is full, people can still join the waitlist for future availability. Do not set this variable until the business has chosen and approved a real capacity; no artificial default capacity is assumed.

@@ -1,14 +1,44 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2, LoaderCircle } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
 type FormStatus = { kind: "success" | "error"; message: string } | null;
+type WaitlistStats = {
+  totalSignups: number;
+  capacity: number | null;
+  remainingSlots: number | null;
+};
+type WaitlistResponse = {
+  success?: boolean;
+  message?: string;
+  error?: string;
+  stats?: WaitlistStats;
+};
 
 export function WaitlistForm() {
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState<FormStatus>(null);
+  const [stats, setStats] = useState<WaitlistStats | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch("/api/waitlist", { cache: "no-store", signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) return;
+        const result = await response.json() as WaitlistResponse;
+        if (result.stats) setStats(result.stats);
+      })
+      .catch((error: unknown) => {
+        if (error instanceof Error && error.name !== "AbortError") {
+          // The form remains usable if the public aggregate counter is unavailable.
+        }
+      });
+
+    return () => controller.abort();
+  }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -35,7 +65,9 @@ export function WaitlistForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       });
-      const result = await response.json() as { success?: boolean; message?: string; error?: string };
+      const result = await response.json() as WaitlistResponse;
+      if (result.stats) setStats(result.stats);
+
       if (response.status === 409) {
         setStatus({ kind: "success", message: result.error || "This email is already on the waitlist. You're all set!" });
         form.reset();
@@ -59,8 +91,33 @@ export function WaitlistForm() {
     }
   }
 
+  const counter = stats?.capacity !== null && stats?.capacity !== undefined
+    ? {
+        value: (stats.remainingSlots ?? 0).toLocaleString(),
+        headline: `early-access ${(stats.remainingSlots ?? 0) === 1 ? "spot" : "spots"} remaining`,
+        note: (stats.remainingSlots ?? 0) === 0
+          ? "The initial allocation is full. You can still join the waitlist for future availability."
+          : `Limited to ${stats.capacity.toLocaleString()} planned early-access places.`
+      }
+    : stats
+      ? {
+          value: stats.totalSignups.toLocaleString(),
+          headline: stats.totalSignups === 1 ? "person has joined the waitlist" : "people have joined the waitlist",
+          note: "Join the list to receive launch and availability updates."
+        }
+      : null;
+
   return (
     <form className="waitlist-form" onSubmit={submit}>
+      {counter && (
+        <div className="waitlist-counter" role="status" aria-live="polite">
+          <strong>{counter.value}</strong>
+          <span>
+            <b>{counter.headline}</b>
+            <small>{counter.note}</small>
+          </span>
+        </div>
+      )}
       <div className="waitlist-form-grid">
         <label>
           <span>Name <small>(optional)</small></span>
