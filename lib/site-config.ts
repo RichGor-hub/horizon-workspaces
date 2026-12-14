@@ -1,7 +1,9 @@
 const message =
   "Hi Horizon Workspaces! I'm interested in your UK-based computer access service. Kindly share the details and how I can get started.";
 
-const number = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "");
+// Keep the confirmed Horizon WhatsApp number as the safe default while allowing
+// Render/local environment configuration to override it when needed.
+const number = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "254745303896").replace(/\D/g, "");
 
 export const WHATSAPP_HREF = number
   ? `https://wa.me/${number}?text=${encodeURIComponent(message)}`

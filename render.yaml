@@ -2,23 +2,34 @@ services:
   - type: web
     name: horizon-workspaces
     runtime: node
-    buildCommand: npm install && npm run build
+    plan: starter
+    region: frankfurt
+    buildCommand: npm install --include=dev && npm run build
+    preDeployCommand: node scripts/migrate.mjs
     startCommand: npm run start
-    healthCheckPath: /
+    healthCheckPath: /api/health
     envVars:
       - key: NODE_VERSION
         value: "22"
       - key: NODE_ENV
         value: production
       - key: DATABASE_URL
-        sync: false
-      - key: PGSSLMODE
-        sync: false
+        fromDatabase:
+          name: horizon-workspaces-db
+          property: connectionString
       - key: NEXT_PUBLIC_WHATSAPP_NUMBER
-        sync: false
-      - key: NEXT_PUBLIC_CONTACT_EMAIL
-        sync: false
+        value: "254745303896"
       - key: NEXT_PUBLIC_SITE_URL
-        sync: false
-      - key: NEXT_PUBLIC_GA_MEASUREMENT_ID
-        sync: false
+        fromService:
+          type: web
+          name: horizon-workspaces
+          envVarKey: RENDER_EXTERNAL_URL
+
+databases:
+  - name: horizon-workspaces-db
+    plan: basic-256mb
+    region: frankfurt
+    postgresMajorVersion: "18"
+    databaseName: horizon_workspaces
+    user: horizon_app
+    ipAllowList: []
