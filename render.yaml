@@ -17,8 +17,6 @@ services:
         fromDatabase:
           name: horizon-workspaces-db
           property: connectionString
-      - key: NEXT_PUBLIC_WHATSAPP_NUMBER
-        value: "254745303896"
       - key: NEXT_PUBLIC_SITE_URL
         fromService:
           type: web

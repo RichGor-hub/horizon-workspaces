@@ -1,0 +1,5 @@
+Delete these obsolete WhatsApp/contact-form UI components after copying the patch:
+- components/whatsapp-cta.tsx
+- components/contact-form.tsx
+
+The existing POST /api/contact endpoint and contact_leads database table are intentionally retained so previously collected enquiries are not lost.

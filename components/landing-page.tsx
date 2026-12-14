@@ -5,9 +5,8 @@ import {
   Code2, Globe2, Headphones, Laptop, LockKeyhole, Monitor, ShieldCheck, Users, Wifi, Zap
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
-import { WhatsAppCTA } from "@/components/whatsapp-cta";
 import { FAQAccordion } from "@/components/faq-accordion";
-import { ContactForm } from "@/components/contact-form";
+import { WaitlistForm } from "@/components/waitlist-form";
 import { TrackSection } from "@/components/track-section";
 import { CONTACT_EMAIL } from "@/lib/site-config";
 
@@ -16,15 +15,15 @@ const useCases = [
   { icon: Laptop, title: "Freelancers", description: "Keep a remote workspace available for client tasks that benefit from a separate computer." },
   { icon: Headphones, title: "Virtual assistants", description: "Use compatible productivity and communication applications available on the remote host." },
   { icon: Code2, title: "Developers & digital creators", description: "Access supported development or creative applications installed on the host computer." },
-  { icon: Users, title: "Online entrepreneurs", description: "Manage suitable online work from a remote desktop, subject to each service's terms." },
+  { icon: Users, title: "Online entrepreneurs", description: "Manage suitable online work from a remote desktop, subject to each service&apos;s terms." },
   { icon: Globe2, title: "International client work", description: "Connect to a remote computing environment for workflows agreed with your clients." }
 ];
 
 const steps = [
-  { number: "01", icon: Users, title: "Talk to our team", description: "Tell us what you need, the device you use and the kind of work you plan to do." },
-  { number: "02", icon: CheckCircle2, title: "Confirm your setup", description: "We explain the available setup, compatibility, plan inclusions and subscription details." },
-  { number: "03", icon: Monitor, title: "Connect remotely", description: "After onboarding, follow the connection instructions using your supported device." },
-  { number: "04", icon: Zap, title: "Get to work", description: "Operate the remote desktop and use compatible applications available on the host." }
+  { number: "01", icon: Users, title: "Join the waitlist", description: "Share your email, phone number and location so we know where interest is growing." },
+  { number: "02", icon: CheckCircle2, title: "Get launch updates", description: "We&apos;ll share important updates as early access and availability take shape." },
+  { number: "03", icon: Monitor, title: "Confirm your setup", description: "Before onboarding, we&apos;ll help confirm device compatibility and service details." },
+  { number: "04", icon: Zap, title: "Connect remotely", description: "When access opens, connect to your UK-hosted workspace from a supported device." }
 ];
 
 export function LandingPage() {
@@ -36,11 +35,17 @@ export function LandingPage() {
           <div className="hero-grid-pattern" aria-hidden="true" />
           <div className="container hero-container">
             <div className="hero-copy">
-              <div className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> A workspace without borders</div>
-              <h1>A UK-based computer. <span>Right here at your fingertips.</span></h1>
-              <p className="hero-lede">Uko Kenya, but your workflow needs a computer in the UK? Horizon gives you remote access to a UK-hosted computer from your own supported device.</p>
+              <div className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> BUILT FOR THE KENYAN HUSTLE</div>
+              <h1 className="hero-h1" aria-label="Hustle yako haina boundaries. Upgrade your workspace.">
+                <span className="hero-line hero-line-white">HUSTLE YAKO</span>
+                <span className="hero-line hero-line-white">HAINA</span>
+                <span className="hero-line hero-line-gold">BOUNDARIES<span className="hero-period">.</span></span>
+                <span className="hero-line hero-line-accent">UPGRADE YOUR</span>
+                <span className="hero-line hero-line-accent">WORKSPACE.</span>
+              </h1>
+              <p className="hero-lede">Your ambition is global. Access a UK-hosted computer remotely from Kenya using your own supported device.</p>
               <div className="hero-actions">
-                <WhatsAppCTA className="button button-gold" placement="hero">Chat with us on WhatsApp</WhatsAppCTA>
+                <a className="button button-gold" href="#waitlist">Join the Waitlist <ArrowRight size={17} /></a>
                 <a className="button button-ghost" href="#how-it-works">See how it works <ArrowRight size={17} /></a>
               </div>
               <div className="hero-proof">
@@ -71,6 +76,25 @@ export function LandingPage() {
           <div className="hero-bottom container"><span>REMOTE COMPUTER ACCESS</span><i /><span>UK-HOSTED WORKSPACE</span><i /><span>KENYAN-FRIENDLY PRICING</span></div>
         </section>
 
+        <section className="section section-waitlist" id="waitlist">
+          <div className="container waitlist-layout">
+            <div className="waitlist-copy">
+              <span className="eyebrow">GET IN BEFORE THE LAUNCH</span>
+              <h2>Big hustle? <span>Get first in line.</span></h2>
+              <p>Join the Horizon early-access list. Tell us where you&apos;re based and how you&apos;d use a UK-hosted workspace. We&apos;ll keep you updated as availability opens.</p>
+              <div className="waitlist-points">
+                <div><CheckCircle2 size={18} /><span><strong>Early-access updates</strong><small>Be among the first to hear about launch availability.</small></span></div>
+                <div><CheckCircle2 size={18} /><span><strong>No payment to register</strong><small>Joining the waitlist does not start a subscription.</small></span></div>
+                <div><CheckCircle2 size={18} /><span><strong>Kenya-first, location-aware</strong><small>Help us understand where demand is coming from.</small></span></div>
+              </div>
+            </div>
+            <div className="waitlist-card">
+              <div className="waitlist-card-heading"><span>HORIZON EARLY ACCESS</span><h3>Save your spot.</h3><p>Just a few details and you&apos;re on the list.</p></div>
+              <WaitlistForm />
+            </div>
+          </div>
+        </section>
+
         <section className="intro-strip" aria-label="Service highlights">
           <div className="container intro-strip-inner">
             <div><span className="strip-icon"><Globe2 size={18} /></span><span><strong>UK-based computer</strong><small>Hosted in the United Kingdom</small></span></div>
@@ -81,13 +105,13 @@ export function LandingPage() {
 
         <section className="section section-problem" id="the-problem">
           <div className="container">
-            <div className="section-heading centered"><span className="eyebrow">WE GET THE STRUGGLE</span><h2>Unataka kufanya kazi online, <span>lakini kuna kitu kinakublock?</span></h2><p>Sometimes the challenge isn't your skills or ambition. It's having access to the right computing setup for the work you need to do.</p></div>
+            <div className="section-heading centered"><span className="eyebrow">WE GET THE STRUGGLE</span><h2>Unataka kufanya kazi online, <span>lakini kuna kitu kinakublock?</span></h2><p>Sometimes the challenge isn&apos;t your skills or ambition. It&apos;s having access to the right computing setup for the work you need to do.</p></div>
             <div className="problem-grid">
               <article className="problem-card"><div className="problem-icon icon-blue"><Globe2 size={25} /></div><span className="card-kicker">01 / THE DISTANCE</span><h3>The overseas computer problem</h3><p>Una opportunity, lakini the computer or workspace you need iko mbali? You need a way to operate the actual computer remotely.</p><div className="card-bottom-line" /></article>
-              <article className="problem-card"><div className="problem-icon icon-gold"><Wifi size={25} /></div><span className="card-kicker">02 / THE WORKFLOW</span><h3>When a network route isn't enough</h3><p>A VPN or proxy can route traffic, but it doesn't normally give you a complete computer to use. Sometimes you need the desktop itself.</p><div className="card-bottom-line" /></article>
+              <article className="problem-card"><div className="problem-icon icon-gold"><Wifi size={25} /></div><span className="card-kicker">02 / THE WORKFLOW</span><h3>When a network route isn&apos;t enough</h3><p>A VPN or proxy can route traffic, but it doesn&apos;t normally give you a complete computer to use. Sometimes you need the desktop itself.</p><div className="card-bottom-line" /></article>
               <article className="problem-card"><div className="problem-icon icon-purple"><Users size={25} /></div><span className="card-kicker">03 / THE DEPENDENCE</span><h3>Always relying on someone abroad</h3><p>Unamtext cousin wako UK kila saa awashe laptop? A properly set-up remote workspace gives you a more direct way to connect.</p><div className="card-bottom-line" /></article>
             </div>
-            <p className="problem-ending">Your work setup shouldn't be the thing holding you back.</p>
+            <p className="problem-ending">Your work setup shouldn&apos;t be the thing holding you back.</p>
           </div>
         </section>
 
@@ -120,26 +144,26 @@ export function LandingPage() {
                 <li><CheckCircle2 size={19} /><span><strong>Use your own supported device</strong><small>Connect from your laptop or another compatible device.</small></span></li>
                 <li><CheckCircle2 size={19} /><span><strong>A clear monthly price</strong><small>One advertised plan at KES 2,500 per month.</small></span></li>
               </ul>
-              <WhatsAppCTA className="text-link" placement="solution" icon="arrow">Talk to our team</WhatsAppCTA>
+              <Link className="text-link" href="#waitlist">Join the waitlist <ArrowRight size={17} /></Link>
             </div>
           </div>
         </section>
 
         <section className="section section-how" id="how-it-works">
-          <div className="container"><div className="section-heading centered"><span className="eyebrow">FOUR SIMPLE STEPS</span><h2>From first hello to <span>your remote workspace.</span></h2><p>No confusing promises. Just a clear onboarding process so you know what you're signing up for.</p></div>
+          <div className="container"><div className="section-heading centered"><span className="eyebrow">FOUR SIMPLE STEPS</span><h2>From first hello to <span>your remote workspace.</span></h2><p>No confusing promises. Just a clear onboarding process so you know what you&apos;re signing up for.</p></div>
             <div className="steps-grid">{steps.map((step, index) => { const Icon = step.icon; return <article className="step-card" key={step.number}><div className="step-top"><span>{step.number}</span><div className="step-icon"><Icon size={21} /></div></div><h3>{step.title}</h3><p>{step.description}</p>{index < steps.length - 1 && <ChevronRight className="step-arrow" size={20} />}</article>; })}</div>
-            <div className="center-action"><WhatsAppCTA className="button button-primary" placement="how_it_works">Get connected</WhatsAppCTA></div>
+            <div className="center-action"><a className="button button-primary" href="#waitlist">Join the waitlist <ArrowRight size={17} /></a></div>
           </div>
         </section>
 
         <section className="section section-compare" id="comparison">
-          <div className="container"><div className="section-heading centered"><span className="eyebrow">UNDERSTAND THE DIFFERENCE</span><h2>VPN pekee haitoshi? <span>Here's a different approach.</span></h2><p>These tools solve different problems. The key difference is whether you're routing a connection or remotely operating a computer.</p></div>
+          <div className="container"><div className="section-heading centered"><span className="eyebrow">UNDERSTAND THE DIFFERENCE</span><h2>VPN pekee haitoshi? <span>Here&apos;s a different approach.</span></h2><p>These tools solve different problems. The key difference is whether you&apos;re routing a connection or remotely operating a computer.</p></div>
             <div className="comparison-wrap"><div className="comparison-table" role="table" aria-label="Comparison of VPN, proxy and Horizon Workspaces">
               <div className="comparison-row comparison-head" role="row"><div role="columnheader">What you get</div><div role="columnheader">VPN</div><div role="columnheader">Proxy</div><div role="columnheader" className="horizon-column"><span>HORIZON</span><small>WORKSPACES</small></div></div>
               <div className="comparison-row" role="row"><div role="cell" className="comparison-feature">Routes network traffic</div><div role="cell"><Check className="compare-yes" size={19} /></div><div role="cell"><small className="compare-qualifier">Traffic forwarding</small></div><div role="cell" className="horizon-column"><span className="compare-no">—</span></div></div>
               <div className="comparison-row" role="row"><div role="cell" className="comparison-feature">Provides a complete remote desktop</div><div role="cell"><span className="compare-no">—</span></div><div role="cell"><span className="compare-no">—</span></div><div role="cell" className="horizon-column"><Check className="compare-yes" size={19} /></div></div>
               <div className="comparison-row" role="row"><div role="cell" className="comparison-feature">Operate applications on the host computer</div><div role="cell"><span className="compare-no">—</span></div><div role="cell"><span className="compare-no">—</span></div><div role="cell" className="horizon-column"><Check className="compare-yes" size={19} /></div></div>
-              <div className="comparison-row" role="row"><div role="cell" className="comparison-feature">Access the host computer's environment</div><div role="cell"><span className="compare-no">—</span></div><div role="cell"><span className="compare-no">—</span></div><div role="cell" className="horizon-column"><Check className="compare-yes" size={19} /></div></div>
+              <div className="comparison-row" role="row"><div role="cell" className="comparison-feature">Access the host computer&apos;s environment</div><div role="cell"><span className="compare-no">—</span></div><div role="cell"><span className="compare-no">—</span></div><div role="cell" className="horizon-column"><Check className="compare-yes" size={19} /></div></div>
               <div className="comparison-row" role="row"><div role="cell" className="comparison-feature">Connect from your own device</div><div role="cell"><Check className="compare-yes" size={19} /></div><div role="cell"><Check className="compare-yes" size={19} /></div><div role="cell" className="horizon-column"><Check className="compare-yes" size={19} /></div></div>
             </div><p className="comparison-note">A VPN or proxy can be used alongside remote-computing tools, but neither normally provides a full remote desktop on its own. Specific capabilities depend on each provider and configuration.</p></div>
           </div>
@@ -153,27 +177,30 @@ export function LandingPage() {
         </section>
 
         <TrackSection id="pricing" eventName="pricing_section_view"><div className="section section-pricing"><div className="container pricing-layout">
-          <div className="pricing-copy"><span className="eyebrow eyebrow-light">SIMPLE MONTHLY PRICING</span><h2>Premium workspace. <span>Kenyan-friendly pricing.</span></h2><p>One clear monthly price. Talk to our team first to confirm availability, compatibility and the current setup details.</p><div className="pricing-assurance"><CheckCircle2 size={18} /> No complicated pricing tiers</div><div className="pricing-assurance"><CheckCircle2 size={18} /> Confirm the service before you pay</div></div>
-          <div className="price-card"><div className="price-card-top"><span>HORIZON MONTHLY PLAN</span><span className="price-mark"><Globe2 size={20} /></span></div><p className="price-label">Your remote workspace</p><div className="price-amount"><span>KES</span>2,500<small>/ month</small></div><p className="price-description">Get access to our UK-based computing service with a straightforward monthly subscription.</p><div className="price-divider" /><ul className="price-includes"><li><Check size={17} /> Access to a UK-hosted computer</li><li><Check size={17} /> Remote desktop connection</li><li><Check size={17} /> Onboarding instructions after setup</li></ul><p className="price-caveat">Final setup, compatibility and plan inclusions are confirmed with the team before payment.</p><WhatsAppCTA className="button button-gold price-button" placement="pricing">Get started on WhatsApp</WhatsAppCTA><p className="price-footnote">Talk to our team to confirm availability and setup details.</p></div>
+          <div className="pricing-copy"><span className="eyebrow eyebrow-light">SIMPLE MONTHLY PRICING</span><h2>Premium workspace. <span>Kenyan-friendly pricing.</span></h2><p>One clear monthly price. Join the waitlist to hear when early access, compatibility details and onboarding become available.</p><div className="pricing-assurance"><CheckCircle2 size={18} /> No complicated pricing tiers</div><div className="pricing-assurance"><CheckCircle2 size={18} /> Confirm the service before you pay</div></div>
+          <div className="price-card"><div className="price-card-top"><span>HORIZON MONTHLY PLAN</span><span className="price-mark"><Globe2 size={20} /></span></div><p className="price-label">Your remote workspace</p><div className="price-amount"><span>KES</span>2,500<small>/ month</small></div><p className="price-description">Get access to our UK-based computing service with a straightforward monthly subscription.</p><div className="price-divider" /><ul className="price-includes"><li><Check size={17} /> Access to a UK-hosted computer</li><li><Check size={17} /> Remote desktop connection</li><li><Check size={17} /> Onboarding instructions after setup</li></ul><p className="price-caveat">Joining the waitlist is free and does not start a subscription. Final setup and plan inclusions are confirmed before payment.</p><a className="button button-gold price-button" href="#waitlist">Join the Waitlist <ArrowRight size={18} /></a><p className="price-footnote">No payment is required to register your interest.</p></div>
         </div></div></TrackSection>
 
         <section className="section section-trust" id="trust"><div className="container"><div className="section-heading centered"><span className="eyebrow">NO BIG CLAIMS. JUST CLARITY.</span><h2>Your global ambition deserves <span>a transparent setup.</span></h2><p>We would rather explain exactly what the service does than promise things a remote computer cannot guarantee.</p></div>
-          <div className="trust-grid"><div className="trust-item"><span><Globe2 size={23} /></span><h3>Clear hosting location</h3><p>The remote computer is hosted in the United Kingdom.</p></div><div className="trust-item"><span><Monitor size={23} /></span><h3>Know what you're accessing</h3><p>A remote desktop and compatible applications available on its host.</p></div><div className="trust-item"><span><BadgeCheck size={23} /></span><h3>Transparent onboarding</h3><p>Confirm your device, compatibility and service details before payment.</p></div><div className="trust-item"><span><Headphones size={23} /></span><h3>Talk to the team</h3><p>Ask questions and clarify the setup before choosing a subscription.</p></div></div>
+          <div className="trust-grid"><div className="trust-item"><span><Globe2 size={23} /></span><h3>Clear hosting location</h3><p>The remote computer is hosted in the United Kingdom.</p></div><div className="trust-item"><span><Monitor size={23} /></span><h3>Know what you&apos;re accessing</h3><p>A remote desktop and compatible applications available on its host.</p></div><div className="trust-item"><span><BadgeCheck size={23} /></span><h3>Transparent onboarding</h3><p>Confirm your device, compatibility and service details before payment.</p></div><div className="trust-item"><span><Headphones size={23} /></span><h3>Talk to the team</h3><p>Ask questions and clarify the setup before choosing a subscription.</p></div></div>
           <div className="story-placeholder"><div className="story-mark">“</div><div><strong>Real customer stories belong here.</strong><p>We will publish feedback only after customers share it and give permission. No invented reviews, ratings or success statistics.</p></div><span className="story-tag">CUSTOMER STORIES</span></div>
         </div></section>
 
-        <section className="section section-faq" id="faqs"><div className="container faq-layout"><div className="faq-intro"><span className="eyebrow">GOOD QUESTIONS. CLEAR ANSWERS.</span><h2>Before you get started, <span>let's clear a few things.</span></h2><p>Not sure whether a remote workspace is the right fit? Start here, then talk to our team about your setup.</p><WhatsAppCTA className="text-link" placement="faq" icon="arrow">Ask us directly</WhatsAppCTA><div className="faq-help-card"><LockKeyhole size={20} /><span><strong>Your details matter.</strong><small>Never send passwords, one-time codes or payment PINs through an enquiry.</small></span></div></div><FAQAccordion /></div></section>
+        <section className="section section-faq" id="faqs"><div className="container faq-layout"><div className="faq-intro"><span className="eyebrow">GOOD QUESTIONS. CLEAR ANSWERS.</span><h2>Before you get started, <span>let&apos;s clear a few things.</span></h2><p>Not sure whether a remote workspace is the right fit? Start here, then join the waitlist to receive early-access updates.</p><Link className="text-link" href="#waitlist">Join the waitlist <ArrowRight size={17} /></Link><div className="faq-help-card"><LockKeyhole size={20} /><span><strong>Your details matter.</strong><small>Never share passwords, one-time codes or payment PINs in a website form or message.</small></span></div></div><FAQAccordion /></div></section>
 
-        <section className="section section-contact" id="contact"><div className="container contact-layout"><div className="contact-copy"><span className="eyebrow eyebrow-light">LET'S TALK ABOUT YOUR SETUP</span><h2>Your next digital opportunity deserves <span>a better setup.</span></h2><p>Usikwame kwa technical setup. Tell us what you need and let's see whether Horizon Workspaces is a good fit.</p><WhatsAppCTA className="button button-gold contact-whatsapp" placement="contact">Let's get you connected</WhatsAppCTA><div className="contact-mini-note"><CheckCircle2 size={17} /> No pressure. Get the details before you decide.</div><div className="contact-email"><span className="contact-email-icon"><Headphones size={19} /></span><span><small>Prefer to send an enquiry?</small><strong>Use the contact form</strong></span></div></div>
-          <div className="contact-form-card"><div className="form-card-heading"><span>GET IN TOUCH</span><h3>Tell us what you need.</h3><p>Our team can help clarify the next step.</p></div><ContactForm /></div>
-        </div></section>
+        <section className="section section-final-cta">
+          <div className="container final-cta-inner">
+            <span className="eyebrow eyebrow-light">YOUR NEXT MOVE STARTS HERE</span>
+            <h2>Keep showing up for your hustle. <span>We&apos;ll help with the workspace.</span></h2>
+            <a className="button button-gold" href="#waitlist">Get on the Waitlist <ArrowRight size={18} /></a>
+          </div>
+        </section>
       </main>
 
       <footer className="site-footer"><div className="container"><div className="footer-main"><div className="footer-brand"><Link href="/" className="brand brand-footer"><span className="brand-mark" aria-hidden="true"><span className="brand-globe" /><span className="brand-screen" /></span><span className="brand-copy"><strong>HORIZON</strong><small>WORKSPACES</small></span></Link><p>Your Global Workspace, Right Here in Kenya.</p><span className="footer-mantra">ACCESS. WORK. EARN. GROW.</span></div>
-          <div className="footer-links"><div><strong>Explore</strong><a href="#how-it-works">How it works</a><a href="#why-horizon">Why Horizon</a><a href="#use-cases">Use cases</a><a href="#pricing">Pricing</a></div><div><strong>Get in touch</strong><a href="#contact">Contact the team</a>{CONTACT_EMAIL ? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> : <a href="#contact">Email details to be confirmed</a>}<a href="#faqs">Frequently asked questions</a></div><div><strong>Information</strong><Link href="/privacy">Privacy notice</Link><Link href="/terms">Terms of service</Link><Link href="/cancellation">Cancellation policy</Link></div></div>
+          <div className="footer-links"><div><strong>Explore</strong><a href="#how-it-works">How it works</a><a href="#why-horizon">Why Horizon</a><a href="#use-cases">Use cases</a><a href="#pricing">Pricing</a></div><div><strong>Get in touch</strong><a href="#waitlist">Join the waitlist</a>{CONTACT_EMAIL ? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> : <a href="#waitlist">Join the waitlist</a>}<a href="#faqs">Frequently asked questions</a></div><div><strong>Information</strong><Link href="/privacy">Privacy notice</Link><Link href="/terms">Terms of service</Link><Link href="/cancellation">Cancellation policy</Link></div></div>
         </div><div className="footer-disclaimer">Horizon Workspaces provides remote-computer access. It does not provide immigration services, work permits, UK residency, employment placement or guarantees of job eligibility. Users remain responsible for complying with the terms of the services they access.</div><div className="footer-bottom"><span>© {new Date().getFullYear()} Horizon Workspaces. All rights reserved.</span><span>Made for ambitious work, from Kenya to the world.</span></div></div></footer>
 
-      <WhatsAppCTA className="floating-whatsapp" placement="mobile_floating"><span className="floating-whatsapp-text">Chat with us</span></WhatsAppCTA>
     </>
   );
 }
