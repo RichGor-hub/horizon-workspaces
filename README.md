@@ -4,87 +4,82 @@ Premium, mobile-first website for Horizon Workspaces — a Kenyan service provid
 
 ## Stack
 
-- Next.js 16 App Router
-- React 19 and TypeScript
-- Tailwind CSS 4 foundation with a responsive custom visual system
-- PostgreSQL for persistent contact enquiries
-- Render-ready Node web service
+- Next.js 16 App Router, React and TypeScript
+- Custom responsive navy-and-gold visual system
+- PostgreSQL for persistent website enquiries
+- Render Blueprint for the web service and database
 
 ## Local development
 
-Requirements: Node.js 20.9+ (Node 22 is configured for Render) or a compatible Bun installation.
+Requirements: Node.js 22+ or Bun.
 
-~~~bash
+```bash
 bun install
+cp .env.example .env.local
 bun run dev
-~~~
+```
 
-Open http://localhost:3000.
+Open http://localhost:3000. The homepage now uses an early-access waitlist form. Waitlist submissions are saved to PostgreSQL.
 
-You can also use npm:
+## Database schema
 
-~~~bash
-npm install
-npm run dev
-~~~
+The application uses a **dedicated Horizon Workspaces PostgreSQL database**. Do not connect it to PigaGoodLook or another production system.
 
-## Environment configuration
+The `waitlist_signups` table stores email, phone, country, city/county/town, optional name and intended use, consent, status and timestamps. The legacy `contact_leads` table remains in place for previously collected enquiries; its records are preserved. The web app uses parameterised SQL and does not expose database credentials to the browser.
 
-Copy `.env.example` to `.env.local` and configure:
-
-- `NEXT_PUBLIC_WHATSAPP_NUMBER`: WhatsApp destination in international digits only, e.g. `2547XXXXXXXX`. Do not include plus signs or spaces.
-- `NEXT_PUBLIC_CONTACT_EMAIL`: approved public business email address. Leave empty until confirmed.
-- `NEXT_PUBLIC_SITE_URL`: canonical website origin after the domain is configured.
-- `NEXT_PUBLIC_GA_MEASUREMENT_ID`: optional Google Analytics 4 measurement ID.
-- `DATABASE_URL`: private PostgreSQL connection string. Never expose this as a `NEXT_PUBLIC_` variable.
-- `PGSSLMODE`: set to `require` only if the database provider requires TLS.
-
-Until a real WhatsApp number is configured, WhatsApp links open with the prefilled introductory message but no recipient.
-
-## Contact form and lead storage
-
-The form does not fake success. It writes enquiries to the `contact_leads` PostgreSQL table and returns a clear configuration error until `DATABASE_URL` is set.
-
-Create a dedicated PostgreSQL database for Horizon Workspaces, then run the schema once:
-
-~~~bash
-psql "$DATABASE_URL" -f db/schema.sql
-~~~
-
-The form captures name, email, phone, message and consent. Do not use the PigaGoodLook database or reuse another business's production database.
+Run the migration locally against a dedicated database with: `bun run db:migrate` (or `npm run db:migrate`). The script reads `db/schema.sql` and is safe to rerun because the schema uses `CREATE TABLE IF NOT EXISTS`.
 
 ## Render deployment
 
-1. Push the repository to GitHub.
-2. In Render, create a Blueprint or Web Service using this repository.
-3. Configure the environment variables listed above.
-4. Create a dedicated Render PostgreSQL database and run `db/schema.sql` against it.
-5. Set its connection string as the private `DATABASE_URL` environment variable on the web service.
-6. Add the real WhatsApp number, approved public email and final site URL.
-7. Deploy and test the form with a real test enquiry before advertising the website.
+The root `render.yaml` defines:
 
-The included `render.yaml` creates a web service only. It does not provision a PostgreSQL database automatically.
+- Web service `horizon-workspaces` in Frankfurt on the Starter plan.
+- Managed PostgreSQL `horizon-workspaces-db` in Frankfurt, Basic 256 MB, database `horizon_workspaces`, user `horizon_app`, with external database access disabled (same-region Render services connect privately).
+- A private internal `DATABASE_URL` reference from the Render database to the web service.
+- A pre-deploy migration (`node scripts/migrate.mjs`) before the app starts.
+- `/api/health` as the service health-check endpoint.
+
+To deploy, push the project to GitHub, open the Render Dashboard, choose **New → Blueprint**, select this repository and review the resources and prices before applying. Render will provision the database and service from `render.yaml`. The database migration is run as part of deployment.
+
+The canonical site URL is taken from Render's assigned external URL. Add `NEXT_PUBLIC_CONTACT_EMAIL` later in the service environment after the business approves the public contact address.
+
+## Environment variables
+
+- `NEXT_PUBLIC_CONTACT_EMAIL`: approved public contact email.
+- `NEXT_PUBLIC_SITE_URL`: site origin; supplied from Render service URL in the Blueprint.
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID`: optional; analytics remains disabled until configured.
+- `DATABASE_URL`: private database connection string injected by Render. Never prefix it with `NEXT_PUBLIC_`.
+- `PGSSLMODE`: set to `require` only when using an external database connection that requires TLS. Render internal connections in the same region can use the private URL.
+
+## Lead capture
+
+The waitlist requires email, phone, country, city/county/town and explicit consent. Name and intended use are optional. It validates inputs, uses a honeypot field, prevents duplicate email registrations and writes to the `waitlist_signups` PostgreSQL table. Location is entered manually; the site does not request GPS permission or collect precise coordinates. Existing `contact_leads` records are preserved.
+
+The app does not yet include an authenticated admin dashboard for viewing leads. For the first review phase, authorised staff can inspect submissions through Render's database tools. An authenticated lead-management screen should be built before giving multiple staff access to enquiries.
 
 ## Conversion tracking
 
-When `NEXT_PUBLIC_GA_MEASUREMENT_ID` is configured, the site sends:
+When a GA4 measurement ID is configured, the website can track `waitlist_signup`, `waitlist_cta_click` and `pricing_section_view`. Analytics are not sent unless configured.
 
-- `whatsapp_click`
-- `get_started_click`
-- `pricing_section_view`
-- `contact_form_submission`
+## Client review checklist
 
-Events are not sent unless Google Analytics is configured and the visitor opts in through the analytics preference banner. A visitor can reject analytics and still use the contact and WhatsApp links.
-
-## Launch checklist
-
-- Confirm the real business WhatsApp number and public email.
-- Confirm supported devices, host specifications, included applications, usage limits and support hours.
-- Approve the privacy notice, service terms, cancellation/refund terms and data-retention policy.
-- Configure the dedicated PostgreSQL database and test lead storage.
-- Configure the production domain and analytics only when ready.
-- Replace starter stock photography with approved brand photography or original licensed imagery when available.
+1. Confirm brand identity, copy and KES 2,500 monthly price.
+2. Confirm actual supported devices, host specifications, software, usage limits and support hours.
+3. Submit a test waitlist registration and verify the record in `waitlist_signups`.
+4. Submit the same email again and confirm the friendly already-registered message appears.
+5. Test on mobile, tablet and desktop.
+6. Approve the legal notice, retention terms and cancellation/refund terms before accepting real subscriptions.
 
 ## Marketing accuracy
 
 The website describes remote access to a computer hosted in the UK. It does not promise employment, UK residence, immigration status, work authorisation, guaranteed website access or exemption from employer/platform policies.
+
+
+## Waitlist launch flow
+
+- Public form: `components/waitlist-form.tsx`
+- API: `POST /api/waitlist`
+- Database table: `waitlist_signups` (case-insensitive unique email index)
+- Migration: `db/schema.sql`, run by `scripts/migrate.mjs` during Render pre-deploy
+- Health check: `/api/health` verifies both `contact_leads` and `waitlist_signups` tables
+- Existing `contact_leads` data is not deleted or overwritten.

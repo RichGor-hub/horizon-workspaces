@@ -14,10 +14,10 @@ export async function GET() {
 
   try {
     const result = await db.query(
-      "SELECT to_regclass('public.contact_leads') AS leads_table"
+      "SELECT to_regclass('public.contact_leads') AS leads_table, to_regclass('public.waitlist_signups') AS waitlist_table"
     );
 
-    if (!result.rows[0]?.leads_table) {
+    if (!result.rows[0]?.leads_table || !result.rows[0]?.waitlist_table) {
       return NextResponse.json(
         { status: "error", database: "connected", schema: "not_ready" },
         { status: 503 }

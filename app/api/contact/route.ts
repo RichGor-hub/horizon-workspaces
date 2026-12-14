@@ -50,7 +50,7 @@ export async function POST(request: Request) {
 
   if (!process.env.DATABASE_URL) {
     return NextResponse.json(
-      { error: "The enquiry form is not connected yet. Please contact the team on WhatsApp." },
+      { error: "The enquiry form is temporarily unavailable. Please try again later." },
       { status: 503 }
     );
   }
@@ -67,7 +67,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("Horizon contact form database error:", error);
     return NextResponse.json(
-      { error: "We could not save your enquiry right now. Please try WhatsApp instead." },
+      { error: "We could not save your enquiry right now. Please try again shortly." },
       { status: 500 }
     );
   }

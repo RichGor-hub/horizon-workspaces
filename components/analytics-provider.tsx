@@ -9,10 +9,18 @@ export function AnalyticsProvider({ measurementId }: { measurementId: string }) 
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("horizon-analytics-consent");
-    if (saved === "granted" || saved === "denied") setChoice(saved);
+  const saved = window.localStorage.getItem("horizon-analytics-consent");
+
+  const timer = window.setTimeout(() => {
+    if (saved === "granted" || saved === "denied") {
+      setChoice(saved);
+    }
+
     setReady(true);
-  }, []);
+  }, 0);
+
+  return () => window.clearTimeout(timer);
+}, []);
 
   useEffect(() => {
     if (!measurementId || choice !== "granted" || document.querySelector("[data-horizon-ga]")) return;
@@ -40,7 +48,7 @@ export function AnalyticsProvider({ measurementId }: { measurementId: string }) 
     <aside className="cookie-consent" role="dialog" aria-label="Analytics preferences">
       <div>
         <strong>Help us improve Horizon</strong>
-        <p>With your permission, we use Google Analytics to understand website visits and improve the experience. WhatsApp and contact-form links work without analytics.</p>
+        <p>With your permission, we use Google Analytics to understand website visits and improve the experience. The waitlist form works even when analytics is disabled.</p>
         <a href="/privacy">Read the privacy notice</a>
       </div>
       <div className="cookie-actions">
