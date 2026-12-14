@@ -76,3 +76,10 @@
 @media(max-width:1050px) { .waitlist-layout { gap: 35px; } }
 @media(max-width:850px) { .hero-h1 { font-size: clamp(50px, 8.3vw, 72px) !important; } .waitlist-layout { grid-template-columns: 1fr; gap: 32px; } .waitlist-copy { max-width: 650px; } .waitlist-card { width: 100%; max-width: 680px; } }
 @media(max-width:600px) { .hero-h1 { margin-top: 20px !important; font-size: clamp(43px, 11.7vw, 61px) !important; line-height: .94 !important; letter-spacing: -.07em !important; } .hero-h1 .hero-line-accent { margin-top: 8px; } .hero-lede { font-size: 13px; } .section-waitlist { padding: 65px 0; } .waitlist-copy h2 { font-size: 36px; } .waitlist-card { padding: 23px 17px; border-radius: 16px; } .waitlist-card-heading h3 { font-size: 24px; } .waitlist-form-grid { grid-template-columns: 1fr; gap: 12px; } .waitlist-form input:not([type=checkbox]), .waitlist-form select { min-height: 47px; } .section-final-cta { padding: 65px 0; } }
+
+/* Live waitlist count and optional, capacity-backed remaining-spots counter. */
+.waitlist-counter{display:flex;align-items:center;gap:13px;margin:0 0 2px;padding:13px 15px;border:1px solid #e4eaf4;border-radius:11px;background:#f5f8fd}
+.waitlist-counter>strong{flex:0 0 auto;color:var(--navy);font-size:27px;font-weight:900;line-height:1;letter-spacing:-.06em}
+.waitlist-counter>span{display:flex;min-width:0;flex-direction:column;gap:3px}
+.waitlist-counter b{color:var(--navy);font-size:10px;font-weight:900}
+.waitlist-counter small{color:#77849a;font-size:9px;line-height:1.5}
