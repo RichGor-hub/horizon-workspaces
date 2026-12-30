@@ -55,7 +55,7 @@ The canonical site URL is taken from Render's assigned external URL. Add `NEXT_P
 
 The waitlist requires email, phone, country, city/county/town and explicit consent. Name and intended use are optional. It validates inputs, uses a honeypot field, prevents duplicate email registrations and writes to the `waitlist_signups` PostgreSQL table. Location is entered manually; the site does not request GPS permission or collect precise coordinates. Existing `contact_leads` records are preserved.
 
-The app does not yet include an authenticated admin dashboard for viewing leads. For the first review phase, authorised staff can inspect submissions through Render's database tools. An authenticated lead-management screen should be built before giving multiple staff access to enquiries.
+The app includes a password-protected waitlist admin dashboard at `/admin/waitlist`. It lists registration details only after a valid administrator session, supports search and status updates, and provides a private CSV export. The public waitlist API continues to return aggregate counts only. Configure `WAITLIST_ADMIN_PASSWORD` and `WAITLIST_ADMIN_SESSION_SECRET` on the Render web service before using the dashboard.
 
 ## Conversion tracking
 
@@ -88,4 +88,15 @@ The website describes remote access to a computer hosted in the UK. It does not 
 
 The public waitlist endpoint (`GET /api/waitlist`) returns aggregate counts only; it never exposes registrant details. The form refreshes this count on page load and updates it immediately after a successful registration. Duplicate email submissions do not increase the count.
 
-By default, the site shows how many people have joined. To show a genuine remaining-spots countdown, set `WAITLIST_CAPACITY` on the Render web service to the confirmed positive whole-number capacity for the initial early-access allocation. The displayed number is calculated from the database as `max(0, capacity - active signups)` and cannot become negative. When the initial allocation is full, people can still join the waitlist for future availability. Do not set this variable until the business has chosen and approved a real capacity; no artificial default capacity is assumed.
+By default, the site shows how many people have joined. The initial early-access allocation is set to 100 places through `WAITLIST_CAPACITY` in `render.yaml` and `.env.example`; keep the Render web service value at `100` unless the approved allocation changes. The displayed number is calculated from the database as `max(0, capacity - active signups)` and cannot become negative. When the initial allocation is full, people can still join the waitlist for future availability. Do not set this variable until the business has chosen and approved a real capacity; no artificial default capacity is assumed.
+
+
+## Private waitlist administration
+
+- Admin dashboard: `/admin/waitlist` (not linked from public navigation and marked no-index).
+- Set `WAITLIST_ADMIN_PASSWORD` to a private password of at least 16 characters.
+- Set `WAITLIST_ADMIN_SESSION_SECRET` to an independent random secret of at least 32 bytes.
+- Sessions are signed, stored in an HttpOnly/SameSite=Strict cookie and expire after 8 hours.
+- Search and status changes are available only through authenticated API routes. CSV exports are likewise protected.
+- The existing `waitlist_signups` schema is reused; no migration is required.
+- Never commit real admin secrets or share CSV exports in public channels.
